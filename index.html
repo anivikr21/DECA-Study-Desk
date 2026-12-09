@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Private DECA HRM practice, benchmarks, and mistake review.">
+  <title>DECA Study Desk · HRM Trainer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('deca-desk-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+    } catch {}
+  </script>
+  <script defer src="bank.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <aside class="sidebar" aria-label="Study navigation">
+    <a class="brand" href="#dashboard" aria-label="DECA Study Desk home">
+      <span class="brand-mark" data-icon="mark"></span>
+      <span><strong>Study Desk</strong><small>DECA HRM</small></span>
+    </a>
+    <nav id="navigation" aria-label="Workspace">
+      <span class="nav-label">Workspace</span>
+      <a href="#dashboard" data-route="dashboard"><span data-icon="grid"></span><span>Overview</span></a>
+      <a href="#practice" data-route="practice"><span data-icon="zap"></span><span>Practice</span></a>
+      <a href="#diagnostics" data-route="diagnostics"><span data-icon="chart"></span><span>Diagnostics</span></a>
+      <a href="#review" data-route="review" aria-label="Review queue"><span data-icon="rotate"></span><span class="nav-full">Review queue</span><span class="nav-short" aria-hidden="true">Review</span><span id="nav-count" class="nav-count" hidden></span></a>
+      <a href="#bank" data-route="bank" aria-label="Question bank"><span data-icon="library"></span><span class="nav-full">Question bank</span><span class="nav-short" aria-hidden="true">Bank</span></a>
+    </nav>
+    <div class="sidebar-foot"><span data-icon="shield"></span><div><strong>Private workspace</strong><small>Progress saved on this device</small></div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="top-inner">
+        <div class="breadcrumbs"><span data-icon="layers"></span><span>HRM Trainer</span><span class="crumb-separator">/</span><strong id="page-name">Overview</strong></div>
+        <button class="theme-button" id="theme" type="button"></button>
+      </div>
+    </header>
+    <main id="content" tabindex="-1"><p class="loading">Loading question bank…</p></main>
+  </div>
+  <dialog id="confirm" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-copy"></p>
+      <div class="button-row"><button class="button secondary" value="cancel" autofocus>Cancel</button><button class="button primary" id="dialog-action" value="ok">Continue</button></div>
+    </form>
+  </dialog>
+  <div class="sr-only" id="announcement" aria-live="polite"></div>
+</body>
+</html>
